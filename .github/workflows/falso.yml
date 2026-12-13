@@ -1,0 +1,19 @@
+name: falso
+# T0.2, PV-00g (T02-15): check falso con el nombre de la puerta y origen GitHub Actions.
+# Siempre termina en verde. Sin permisos, sin secretos y sin acciones externas.
+
+on:
+  pull_request:
+
+permissions: {}
+
+jobs:
+  puerta:
+    name: puerta
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Siempre en verde
+        env:
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: echo "Check falso de PV-00g sobre el head ${HEAD_SHA}"
